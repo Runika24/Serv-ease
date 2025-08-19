@@ -1,0 +1,42 @@
+/* .features-section .icon {
+  font-size: 2.5rem;
+  color: #007bff;
+}
+
+.testimonial-card p {
+  font-style: italic;
+}
+
+.cta-section {
+  background: linear-gradient(45deg, #007bff, #00c6ff);
+} */
+
+
+.features-section .icon {
+  font-size: 2.5rem;
+  color: #007bff;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.features-section .icon:hover {
+  transform: scale(1.2);
+  color: #00c6ff;
+}
+
+.testimonial-card img {
+  border: 3px solid #007bff;
+  transition: transform 0.3s;
+}
+
+.testimonial-card img:hover {
+  transform: scale(1.1);
+}
+.cta-section button {
+  transition: transform 0.3s, background 0.3s;
+}
+
+.cta-section button:hover {
+  transform: scale(1.1);
+  background: #007bff;
+  color: white;
+}

@@ -1,0 +1,21 @@
+.admin-dashboard-container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #fff3e0;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.admin-dashboard-container h2 {
+  margin-bottom: 25px;
+  text-align: center;
+  color: #d84315;
+}
+
+.list-group-item {
+  background-color: #ffffff;
+  padding: 15px 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}

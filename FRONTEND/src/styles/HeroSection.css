@@ -1,0 +1,111 @@
+.hero-section {
+  background-image: url('../assets/banner.jpg'); /* Replace with your own image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 90vh;
+  color: white;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.hero-content h1,
+.hero-content p,
+.hero-content .search-bar {
+  opacity: 0;
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.hero-content p {
+  animation-delay: 0.5s;
+}
+
+.hero-content .search-bar {
+  animation-delay: 1s;
+}
+
+.search-bar {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-bar input {
+  min-width: 250px;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+.search-bar select {
+  min-width: 150px;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+.search-bar button {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  background-color: #00c896;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .hero-section {
+    height: 70vh;
+    padding: 0 15px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .search-bar input {
+    min-width: 100%;
+  }
+
+  .search-bar {
+    flex-direction: column;
+    align-items: center;
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "plumbing",
+    "title": "Plumbing",
+    "icon": "🛠️",
+    "description": "Fix taps, pipes, and more."
+  },
+  {
+    "id": "electrician",
+    "title": "Electrician",
+    "icon": "💡",
+    "description": "All electrical repairs and fittings."
+  },
+  {
+    "id": "ac-repair",
+    "title": "AC Repair",
+    "icon": "❄️",
+    "description": "Cooling problems? We fix all ACs."
+  }
+]

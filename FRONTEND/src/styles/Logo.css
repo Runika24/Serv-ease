@@ -1,0 +1,38 @@
+.servease-logo {
+  font-family: 'Segoe UI', sans-serif;
+  padding: 10px 20px;
+  gap: 12px;
+}
+
+.icon-wrapper {
+  width: 48px;
+  height: 48px;
+  position: relative;
+}
+
+.house-icon {
+  font-size: 50px;
+  color: #0077cc;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.handshake-icon {
+  font-size: 24px;
+  color: #00c896;
+  position: absolute;
+
+  /* These values perfectly center the icon inside the house */
+  top: 85%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.servease-text {
+  font-size: 28px;
+  font-weight: 600;
+  color: #0077cc;
+}

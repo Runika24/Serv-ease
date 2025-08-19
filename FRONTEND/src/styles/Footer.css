@@ -1,0 +1,12 @@
+.footer {
+  background-color: #222;
+}
+
+.footer .social-icons a {
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.footer .social-icons a:hover {
+  color: #00c6ff;
+}
