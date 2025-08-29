@@ -8,7 +8,7 @@ const ReviewList = ({ serviceId }) => {
   useEffect(() => {
     const fetchReviews = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/reviews?serviceId=${serviceId}`);
+        const res = await axios.get(`https://serv-ease.onrender.com/api/reviews?serviceId=${serviceId}`);
         setReviews(res.data);
       } catch (error) {
         console.error('Error fetching reviews:', error);

@@ -15,7 +15,7 @@ const ReviewForm = ({ serviceId, canReview }) => {
     try {
       setLoading(true);
       const res = await axios.post(
-        'http://localhost:5000/api/reviews',
+        'https://serv-ease.onrender.com/api/reviews',
         { serviceId, rating, comment },
         {
           headers: {

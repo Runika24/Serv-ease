@@ -19,7 +19,7 @@ const AdminDashboard = () => {
         const headers = { Authorization: `Bearer ${token}` };
 
         // Call admin analytics route
-        const analyticsRes = await axios.get('http://localhost:5000/api/admin/analytics', { headers });
+        const analyticsRes = await axios.get('https://serv-ease.onrender.com/api/admin/analytics', { headers });
         const { totalUsers, totalServices, totalBookings, topServices } = analyticsRes.data;
 
         setUsersCount(totalUsers);
@@ -28,7 +28,7 @@ const AdminDashboard = () => {
         setTopServices(topServices);
 
         // Get all bookings
-        const bookingsRes = await axios.get('http://localhost:5000/api/bookings/all', { headers });
+        const bookingsRes = await axios.get('https://serv-ease.onrender.com/api/bookings/all', { headers });
         setBookings(bookingsRes.data);
 
       } catch (error) {

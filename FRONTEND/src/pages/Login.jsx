@@ -18,21 +18,21 @@ const Login = () => {
     setError('');
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', {
+      const res = await axios.post('https://serv-ease.onrender.com/api/auth/login', {
         email,
         password,
       });
 
       const { user, token } = res.data;
 
-      // Store user data
+      
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
 
-      // Update context
+      
       await login(user, token);
 
-      // Navigate based on role
+      
       if (user.role === 'admin') {
         navigate('/admin/analytics', { replace: true });
       } else {

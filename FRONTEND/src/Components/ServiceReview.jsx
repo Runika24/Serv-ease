@@ -11,7 +11,7 @@ const ServiceReview = ({ serviceId }) => {
 
   const fetchReviews = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/reviews/${serviceId}`);
+      const res = await axios.get(`https://serv-ease.onrender.com/api/reviews/${serviceId}`);
       setReviews(res.data.reviews);
     } catch (err) {
       console.error('Error fetching reviews:', err);
@@ -28,7 +28,7 @@ const ServiceReview = ({ serviceId }) => {
     e.preventDefault();
     try {
       await axios.post(
-        'http://localhost:5000/api/reviews',
+        'https://serv-ease.onrender.com/api/reviews',
         {
           serviceId,
           rating,

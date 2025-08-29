@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import '../styles/ServicesAdmin.css';
 
-const API_URL = "http://localhost:5000/api/services"; 
+const API_URL = "https://serv-ease.onrender.com/api/services"; 
 
 const ServicesAdmin = () => {
   const [title, setTitle] = useState('');

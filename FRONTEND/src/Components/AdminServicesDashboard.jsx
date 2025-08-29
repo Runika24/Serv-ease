@@ -16,7 +16,7 @@ const AdminServicesDashboard = () => {
 
   const fetchServices = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/services');
+      const res = await axios.get('https://serv-ease.onrender.com/api/services');
       setServices(res.data);
     } catch (err) {
       console.error('Error fetching services:', err);
@@ -30,7 +30,7 @@ const AdminServicesDashboard = () => {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this service?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/services/${id}`);
+        await axios.delete(`https://serv-ease.onrender.com/api/services/${id}`);
         fetchServices();
       } catch (err) {
         console.error('Error deleting service:', err);
@@ -66,10 +66,10 @@ const AdminServicesDashboard = () => {
     try {
       if (editingService) {
         // Update service
-        await axios.put(`http://localhost:5000/api/services/${editingService._id}`, formData);
+        await axios.put(`https://serv-ease.onrender.com/api/services/${editingService._id}`, formData);
       } else {
         // Create new service
-        await axios.post('http://localhost:5000/api/services', formData);
+        await axios.post('https://serv-ease.onrender.com/api/services', formData);
       }
       handleCloseModal();
       fetchServices();

@@ -18,7 +18,7 @@ const ManageServices = () => {
   // Fetch services
   const fetchServices = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/services");
+      const res = await axios.get("https://serv-ease.onrender.com/api/services");
       setServices(res.data);
     } catch (err) {
       toast.error("❌ Failed to fetch services");
@@ -30,7 +30,7 @@ const ManageServices = () => {
     if (!window.confirm("Are you sure you want to delete this service?")) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/services/${id}`);
+      await axios.delete(`https://serv-ease.onrender.com/api/services/${id}`);
       toast.success("🗑️ Service deleted");
       fetchServices();
       setSelectedService(null);
@@ -58,7 +58,7 @@ const ManageServices = () => {
   // Add service
   const handleAddService = async () => {
     try {
-      await axios.post("http://localhost:5000/api/services", formData);
+      await axios.post("https://serv-ease.onrender.com/api/services", formData);
       toast.success("✅ Service added");
       fetchServices();
       setShowModal(false);
@@ -106,7 +106,7 @@ const ManageServices = () => {
                     <button
                       className="btn btn-danger btn-sm"
                       onClick={(e) => {
-                        e.stopPropagation(); // Prevent row click
+                        e.stopPropagation(); 
                         handleDelete(service._id);
                       }}
                     >

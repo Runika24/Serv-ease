@@ -13,18 +13,16 @@ const Navbar = () => {
 
   const isLoggedIn = !!token;
   const user = rawUser && rawUser !== "undefined" ? JSON.parse(rawUser) : null;
-  const isAdmin = user?.role === "admin"; // ✅ Admin check
+  const isAdmin = user?.role === "admin"; 
 
 
 const handleLogout = () => {
-  // remove only auth data
+ 
   localStorage.removeItem("token");
   localStorage.removeItem("user");
 
-  // show toast (global toast container stays mounted in App.jsx)
+ 
   toast.success("👋 Logged out successfully!");
-
-  // navigate to a public page to avoid AdminRoute redirect loops
   navigate("/login", { replace: true });
 };
 
@@ -32,7 +30,7 @@ const handleLogout = () => {
     <>
       <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4 py-2 sticky-top">
         <div className="container-fluid">
-          {/* Logo */}
+          
           <NavLink
             className="navbar-brand d-flex align-items-center fw-bold fs-4 text-primary"
             to="/"
@@ -41,7 +39,7 @@ const handleLogout = () => {
             <Logo />
           </NavLink>
 
-          {/* Toggle for Mobile */}
+         
           <button
             className="navbar-toggler"
             type="button"

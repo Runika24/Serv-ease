@@ -12,7 +12,7 @@ const ServiceCards = ({ searchQuery }) => {
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/services');
+        const res = await axios.get('https://serv-ease.onrender.com/api/services');
         setServices(res.data);
       } catch (error) {
         console.error('Error fetching services:', error);
@@ -21,7 +21,7 @@ const ServiceCards = ({ searchQuery }) => {
     fetchServices();
   }, []);
 
-  // Categorize based on title keyword
+  
   const categorizeService = (title) => {
     const lower = title.toLowerCase();
     if (lower.includes('salon') || lower.includes('beauty')) return 'Salon Services';

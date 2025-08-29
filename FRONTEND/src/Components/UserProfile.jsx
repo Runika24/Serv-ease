@@ -21,7 +21,7 @@ const UserProfile = () => {
 
   const fetchUserBookings = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/bookings');
+      const res = await axios.get('https://serv-ease.onrender.com/api/bookings');
       const userBookings = res.data.filter(b => b.userEmail === user.email);
       setBookings(userBookings);
     } catch (err) {
@@ -31,7 +31,7 @@ const UserProfile = () => {
 
   const fetchUserReviews = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/reviews`);
+      const res = await axios.get(`https://serv-ease.onrender.com/api/reviews`);
       const userReviews = res.data.data.reviews.filter(r => r.userEmail === user.email);
       setReviews(userReviews);
     } catch (err) {
@@ -51,7 +51,7 @@ const UserProfile = () => {
   const handleAddReview = async (e) => {
     e.preventDefault();
     try {
-      await axios.post(`http://localhost:5000/api/reviews`, {
+      await axios.post(`https://serv-ease.onrender.com/api/reviews`, {
         ...newReview,
         userName: user.name,
         userEmail: user.email,

@@ -21,7 +21,7 @@ const BookService = () => {
   useEffect(() => {
     const fetchService = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/services/${id}`);
+        const res = await axios.get(`https://serv-ease.onrender.com/api/services/${id}`);
         setService(res.data);
       } catch (error) {
         console.error('Error fetching service details:', error);
@@ -58,7 +58,7 @@ const BookService = () => {
       }
 
       const res = await axios.post(
-        `http://localhost:5000/api/bookings`,
+        `https://serv-ease.onrender.com/api/bookings`,
         {
           serviceId: id,
           status: 'Pending',

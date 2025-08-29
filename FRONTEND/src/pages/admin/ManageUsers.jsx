@@ -9,7 +9,7 @@ const ManageUsers = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/admin/users");
+        const res = await axios.get("https://serv-ease.onrender.com/api/admin/users");
         console.log("Users from backend:", res.data);
 
         if (res.data && res.data.success && Array.isArray(res.data.users)) {
@@ -33,7 +33,7 @@ const ManageUsers = () => {
   const handleRoleUpdate = async (userId, newRole) => {
     try {
       const res = await axios.put(
-        `http://localhost:5000/api/admin/users/${userId}`,
+        `https://serv-ease.onrender.com/api/admin/users/${userId}`,
         { role: newRole }
       );
 
@@ -58,7 +58,7 @@ const ManageUsers = () => {
 
     try {
       const res = await axios.delete(
-        `http://localhost:5000/api/admin/users/${userId}`
+        `https://serv-ease.onrender.com/api/admin/users/${userId}`
       );
 
       if (res.data.success) {

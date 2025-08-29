@@ -13,7 +13,7 @@ const ServiceDetails = () => {
   useEffect(() => {
     const fetchService = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/services/${id}`);
+        const res = await axios.get(`https://serv-ease.onrender.com/api/services/${id}`);
         setService(res.data);
       } catch (err) {
         console.error('❌ Error fetching service:', err.message);
@@ -22,7 +22,7 @@ const ServiceDetails = () => {
 
     const fetchReviews = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/reviews/service/${id}`);
+        const res = await axios.get(`https://serv-ease.onrender.com/api/reviews/service/${id}`);
         setReviews(res.data);
       } catch (err) {
         console.error('❌ Error fetching reviews:', err.message);
@@ -39,7 +39,7 @@ const ServiceDetails = () => {
 
         if (!userEmail) return;
 
-        const res = await axios.get(`http://localhost:5000/api/bookings/all`);
+        const res = await axios.get(`https://serv-ease.onrender.com/api/bookings/all`);
         const userBookings = res.data.filter(
           b => b.user?.email === userEmail && b.service?._id === id
         );
@@ -77,12 +77,9 @@ const ServiceDetails = () => {
           ) : (
             <p>No reviews yet.</p>
           )}
-
-          {/* Review Form (only if user booked) */}
           <ReviewForm serviceId={id} canReview={canReview} />
           {service && <ReviewStats serviceId={service._id} />}
-          {/* Optional: Display review list separately (for sorting, stats etc.) */}
-          {/* <ReviewList serviceId={service._id} /> */}
+
         </>
       ) : (
         <p>Loading service details...</p>

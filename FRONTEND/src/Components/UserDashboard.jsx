@@ -12,7 +12,7 @@ const UserDashboard = () => {
   const fetchUserBookings = async (token) => {
     try {
       setLoading(true);
-      const res = await axios.get('http://localhost:5000/api/bookings/my', {
+      const res = await axios.get('https://serv-ease.onrender.com/api/bookings/my', {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -59,20 +59,20 @@ const UserDashboard = () => {
       return;
     }
 
-    fetchUserBookings(token); // Call the function with the token
-  }, [navigate]); // Add navigate to the dependency array
+    fetchUserBookings(token); 
+  }, [navigate]); 
 
   const handleCancel = async (id) => {
     const token = localStorage.getItem('token');
     if (window.confirm('Are you sure you want to cancel this booking?')) {
       try {
         await axios.put(
-          `http://localhost:5000/api/bookings/${id}/cancel`,
+          `https://serv-ease.onrender.com/api/bookings/${id}/cancel`,
           {},
           { headers: { Authorization: `Bearer ${token}` } }
         );
         alert('Booking cancelled successfully!');
-        fetchUserBookings(token); // Call the function again to refresh bookings
+        fetchUserBookings(token); 
       } catch (err) {
         console.error('Cancel Error:', err);
         alert('Failed to cancel booking. Please try again.');
@@ -95,12 +95,12 @@ const UserDashboard = () => {
 
     try {
       await axios.put(
-        `http://localhost:5000/api/bookings/${id}`,
+        `https://serv-ease.onrender.com/api/bookings/${id}`,
         { date: newDate, time: newTime },
         { headers: { Authorization: `Bearer ${token}` } }
       );
       alert('Booking rescheduled successfully!');
-      fetchUserBookings(token); // Call the function again to refresh bookings
+      fetchUserBookings(token); 
     } catch (err) {
       console.error('Reschedule Error:', err);
       alert('Failed to reschedule booking.');

@@ -9,7 +9,7 @@ const AllBookings = () => {
   const fetchBookings = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await axios.get('http://localhost:5000/api/bookings/all');
+      const res = await axios.get('https://serv-ease.onrender.com/api/bookings/all');
       setBookings(res.data);
     } catch (error) {
       toast.error('❌ Failed to fetch bookings');
@@ -20,7 +20,7 @@ const AllBookings = () => {
 
   const handleStatusUpdate = async (bookingId, newStatus) => {
     try {
-      await axios.put(`http://localhost:5000/api/bookings/${bookingId}`, {
+      await axios.put(`https://serv-ease.onrender.com/api/bookings/${bookingId}`, {
         status: newStatus,
       });
       toast.success('✅ Status updated');

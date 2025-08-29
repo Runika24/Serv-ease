@@ -18,10 +18,10 @@ export default function RequireAuth() {
   }
 
   if (!isAuthenticated()) {
-    // Save the attempted location for redirecting after login
+    
     return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
 
-  // Return Outlet for nested routes
+  
   return <Outlet />;
 }

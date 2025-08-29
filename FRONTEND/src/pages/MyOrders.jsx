@@ -13,7 +13,7 @@ const MyOrders = () => {
 
     const fetchOrders = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/bookings/my', {
+        const res = await axios.get('https://serv-ease.onrender.com/api/bookings/my', {
           headers: { Authorization: `Bearer ${token}` },
         });
         setOrders(res.data);
@@ -36,7 +36,7 @@ const MyOrders = () => {
     setCancellingId(bookingId);
 
     try {
-      await axios.put(`http://localhost:5000/api/bookings/${bookingId}/cancel`, null, {
+      await axios.put(`https://serv-ease.onrender.com/api/bookings/${bookingId}/cancel`, null, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setOrders((prev) =>

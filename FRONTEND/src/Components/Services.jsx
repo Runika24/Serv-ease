@@ -65,7 +65,7 @@ const Services = () => {
     },
   ];
 
-  // Icon mapping for dynamic icon rendering
+  
   const iconMapping = {
     FaUserCheck: FaUserCheck,
     FaCalendarCheck: FaCalendarCheck,
@@ -73,14 +73,14 @@ const Services = () => {
     FaStar: FaStar,
   };
 
-  // Fetch services from backend
+ 
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       setError(null);
 
       try {
-        const servicesPromise = axios.get("http://localhost:5000/api/services");
+        const servicesPromise = axios.get("https://serv-ease.onrender.com/api/services");
         const featuresPromise = Promise.resolve({ data: fallbackFeatures });
 
         const [servicesRes, featuresRes] = await Promise.all([
@@ -112,23 +112,21 @@ const Services = () => {
     setSelectedOption(index);
   };
 
-  // Fixed Navigation handler with proper event handling
-// Fixed Navigation handler with proper event handling
+
 const handleBookNow = (serviceId = null, serviceData = null, event = null) => {
-  // Prevent event bubbling if called from within a card click handler
+ 
   if (event) {
     event.stopPropagation();
   }
 
   console.log("handleBookNow called with:", { serviceId, serviceData, selectedOption });
 
-  // Case 1: Navigate to specific service booking page
+ 
   if (serviceId) {
     navigate(`/book/${serviceId}`, { state: { serviceData } });
     return;
   }
 
-  // Case 2: Navigate with selected service option
   if (selectedOption !== null) {
     navigate("/book/service", {
       state: { serviceName: serviceOptions[selectedOption] }
@@ -136,7 +134,6 @@ const handleBookNow = (serviceId = null, serviceData = null, event = null) => {
     return;
   }
 
-  // Case 3: Fallback - scroll to Popular Services section
   popularServicesRef.current?.scrollIntoView({
     behavior: "smooth",
     block: "start"
@@ -144,7 +141,7 @@ const handleBookNow = (serviceId = null, serviceData = null, event = null) => {
 };
 
 
-  // Scroll functions
+
   const scrollServices = (direction) => {
     const container = scrollContainerRef.current;
     if (container) {
@@ -161,7 +158,6 @@ const handleBookNow = (serviceId = null, serviceData = null, event = null) => {
     }
   };
 
-  // Update scroll position on manual scroll
   const handleScroll = () => {
     if (scrollContainerRef.current) {
       setScrollPosition(scrollContainerRef.current.scrollLeft);
@@ -177,16 +173,15 @@ const handleBookNow = (serviceId = null, serviceData = null, event = null) => {
     );
   }
 
-  // Calculate max scroll left for disabling right button
   const maxScrollLeft = scrollContainerRef.current 
     ? scrollContainerRef.current.scrollWidth - scrollContainerRef.current.clientWidth 
     : 0;
 
   return (
     <div>
-      {/* Hero Section */}
+      
       <div className="services-container">
-        {/* Left */}
+       
         <div className="services-left">
           <h1 className="services-title">
             Your Home, <span className="title-highlight">Our Service</span>

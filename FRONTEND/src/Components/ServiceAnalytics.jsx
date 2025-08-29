@@ -6,7 +6,7 @@ const ServiceAnalytics = () => {
 
   const fetchStats = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/analytics');
+      const res = await axios.get('https://serv-ease.onrender.com/api/admin/analytics');
       setStats(res.data);
     } catch (err) {
       console.error("Error fetching analytics:", err.message);
