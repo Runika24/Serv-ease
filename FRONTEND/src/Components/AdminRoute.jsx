@@ -8,10 +8,12 @@ const AdminRoute = () => {
 
   const isAdmin = user?.role === 'admin';
 
+  // If no token or not admin → redirect to login
   if (!token || !isAdmin) {
     return <Navigate to="/login" replace />;
   }
 
+  // Else render admin routes
   return <Outlet />;
 };
 

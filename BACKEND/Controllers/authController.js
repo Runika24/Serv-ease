@@ -19,9 +19,9 @@ exports.registerUser = async (req, res) => {
     await user.save();
     console.log("✅ User registered:", user);
 
-    // ✅ Include email in JWT
+    // ✅ Include email and role in JWT
     const token = jwt.sign(
-      { id: user._id, email: user.email },
+      { id: user._id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '1d' }
     );

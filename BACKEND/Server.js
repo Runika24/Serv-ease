@@ -38,7 +38,6 @@ const adminServiceRoutes = require('./Routes/adminServiceRoutes')
 console.log('authRoutes:', authRoutes);
 
 
-// Mount routes
 app.use('/api/services', serviceRoutes);
 app.use('/api/reviews', reviewRoutes);         // ✅ Consistent prefix
 app.use('/api/bookings', bookingRoutes);
@@ -46,6 +45,9 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/admin/services', adminServiceRoutes);
+
+// Serve static files - should come after API routes
+app.use(express.static(path.join(process.cwd(), 'FRONTEND/dist')));
 
 
 // Sample root route
@@ -60,16 +62,3 @@ app.listen(PORT, () => {
 });
 
 
-
-// const bcrypt = require('bcryptjs');
-
-// const password = 'Admin@123'; // or your own secure password
-
-// bcrypt.hash(password, 10, (err, hashedPassword) => {
-//   if (err) {
-//     console.error('❌ Error hashing password:', err);
-//   } else {
-//     console.log('✅ Hashed password:', hashedPassword);
-//   }
-// });
-//$2b$10$RKbIMqcM6RxAEAAIOW57LODy0aHNnpLN3P94V8lAJwGmRyml4x7eu

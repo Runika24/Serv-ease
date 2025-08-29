@@ -14,7 +14,7 @@ exports.getAllServices = async (req, res) => {
 exports.addService = async (req, res) => {
   try {
     const newService = new Service(req.body);
-    await newService.save();
+    await newService.save();  
     res.status(201).json(newService);
   } catch (err) {
     res.status(400).json({ error: err.message });

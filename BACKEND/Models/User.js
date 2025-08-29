@@ -9,19 +9,20 @@ const userSchema = new mongoose.Schema({
   resetToken: String,
   resetTokenExpiry: Date,
   role: {
-  type: String,
-  enum: ['user', 'admin'],
-  default: 'user',
-}
+    type: String,
+    enum: ['user', 'admin'],
+    default: 'user',
+  },
+}, { timestamps: true });
 
-});
-
+// Hash password before save
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
   this.password = await bcrypt.hash(this.password, 10);
   next();
 });
 
+// Compare passwords
 userSchema.methods.comparePassword = function (password) {
   return bcrypt.compare(password, this.password);
 };

@@ -1,0 +1,14 @@
+.auth-container {
+  max-width: 800px;
+  margin: auto;
+}
+
+.card p {
+  color: #555;
+}
+
+.rounded-circle {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}

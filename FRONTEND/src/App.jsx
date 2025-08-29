@@ -5,35 +5,38 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Navbar from "./Components/navbar";
+import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Home from "./pages/Home";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+import AboutUs from "./pages/AboutUs";
+import MyOrders from "./pages/MyOrders";
+
 import Services from "./Components/Services";
-import AddService from './pages/admin/AddService';
-import NotFound from './Components/NotFound';
-import PrivateRoute from './Components/PrivateRoute';
 import BookService from './Components/BookService';
-import AdminDashboard from './Components/AdminDashboard';
-import AdminRoute from './Components/AdminRoute';
-import ServicesAdmin from './Components/ServicesAdmin';
 import ServiceReview from './Components/ServiceReview';
 import ServiceDetails from './Components/ServiceDetails';
+
 import UserDashboard from './Components/UserDashboard';
+import UserProfile from './Components/UserProfile';
+
+import AdminDashboard from './Components/AdminDashboard';
+import AdminOverview from './Components/AdminOverview';
 import ManageServices from './Components/ManageServices';
 import ServiceAnalytics from './Components/ServiceAnalytics';
-// import AdminDashboardRoutes from './Components/Admin/AdminDashboardRoutes';
-import UserProfile from './Components/UserProfile';
-// import AllBookings from './Components/AllBookings';
-import MyOrders from './pages/MyOrders';
-// import ManageServices from './Components/ManageServices';
-import { AuthProvider } from './context/AuthContext';
-import RequireAuth from './Components/RequireAuth';
-import ResetPassword from './pages/ResetPassword';
-import ForgotPassword from './pages/ForgotPassword';
-import AdminOverview from './Components/AdminOverview';
-import { ToastContainer ,toast} from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import AddService from './pages/admin/AddService';
 import AllBookings from './Components/AllBookings';
+import ManageUsers from './pages/admin/ManageUsers';
+
+import NotFound from './Components/NotFound';
+import PrivateRoute from './Components/PrivateRoute';
+import RequireAuth from './Components/RequireAuth';
+import AdminRoute from './Components/AdminRoute';
+
+import { AuthProvider } from './context/AuthContext';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
   return (
@@ -41,15 +44,18 @@ function App() {
       <BrowserRouter>
         <Navbar />
         <Routes>
+
           {/* 🌍 Public Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password/:token" element={<ResetPassword />} />
-          <Route path="/forgot-password" element={<ForgotPassword/>}/>
-          
-          {/* 🛡️ Protected User Routes */}
+          <Route path="/about" element={<AboutUs />} />
+
+
+          {/* 🛡️ User Routes (Require login) */}
           <Route element={<RequireAuth />}>
             <Route path="/dashboard" element={<UserDashboard />} />
             <Route path="/profile" element={<UserProfile />} />
@@ -58,20 +64,23 @@ function App() {
             <Route path="/review/:serviceId" element={<ServiceReview />} />
             <Route path="/service/:id" element={<ServiceDetails />} />
           </Route>
-          
+
           {/* 🧑‍💼 Admin Routes */}
           <Route element={<AdminRoute />}>
-          <Route index element={<AdminOverview />} /> 
+            <Route path="/admin" element={<AdminOverview />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/services-manage" element={<ManageServices />} />
             <Route path="/admin/bookings" element={<AllBookings />} />
             <Route path="/admin/analytics" element={<ServiceAnalytics />} />
             <Route path="/admin/add-service" element={<AddService />} />
+            <Route path="/admin/manage-users" element={<ManageUsers />} />
           </Route>
-          
-          {/* 🚫 404 Fallback */}
+
+          {/* 🚫 404 Page */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+
+        {/* Toast Notifications */}
         <ToastContainer position="top-right" autoClose={2500} />
       </BrowserRouter>
     </AuthProvider>

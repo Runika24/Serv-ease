@@ -5,7 +5,7 @@ const {
   addService,
   updateService,
   deleteService
-} = require('../Controllers/admitServiceController');
+} = require('../Controllers/adminServiceController');
 
 // GET all services
 router.get('/services', getAllServices);

@@ -53,9 +53,8 @@ const authenticateUser = async (req, res, next) => {
     // 3. Verify token using secret
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // 4. Attach user id (only) to request object
-    // req.user = { id: decoded.id };
-    req.user = { id: decoded.id, email: decoded.email };
+    // 4. Attach user id, email, and role to request object
+    req.user = { id: decoded.id, email: decoded.email, role: decoded.role };
 
     // 5. Continue to next middleware
     next();
