@@ -20,7 +20,7 @@ app.use(express.json());
 console.log("🔁 CLIENT_URL:", process.env.CLIENT_URL);
 // Connect to MongoDB
 
-mongoose.connect("mongodb://localhost:27017/serveease", {
+mongoose.connect(process.env.MONGO_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
