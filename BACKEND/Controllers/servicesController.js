@@ -1,6 +1,5 @@
 const Service = require("../Models/servicesModel");
 
-// ✅ GET all services
 exports.getAllServices = async (req, res) => {
   try {
     const services = await Service.find();
@@ -10,7 +9,7 @@ exports.getAllServices = async (req, res) => {
   }
 };
 
-// ✅ GET single service by ID
+
 exports.getServiceById = async (req, res) => {
   try {
     const service = await Service.findById(req.params.id);
@@ -23,7 +22,7 @@ exports.getServiceById = async (req, res) => {
   }
 };
 
-// ✅ CREATE new service
+
 exports.createService = async (req, res) => {
   try {
     const { title, description, icon, imageUrl, category, price } = req.body;

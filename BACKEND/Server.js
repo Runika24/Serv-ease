@@ -9,18 +9,14 @@ dotenv.config();
 // Initialize express app
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// ✅ Forcefully load the .env file using absolute path
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
 
-// Log it right after loading
 console.log("🔁 CLIENT_URL:", process.env.CLIENT_URL);
-// Connect to MongoDB
 
-mongoose.connect("mongodb://localhost:27017/serveease", {
+
+mongoose.connect(process.env.MONGO_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
@@ -29,9 +25,9 @@ mongoose.connect("mongodb://localhost:27017/serveease", {
 
 // Route files
 const serviceRoutes = require('./Routes/servicesRoutes');
-const reviewRoutes = require('./Routes/ReviewRoutes'); // updated name
-const bookingRoutes = require('./Routes/BookingRoutes'); // updated name
-const analyticsRoutes = require('./Routes/analytics'); // updated name
+const reviewRoutes = require('./Routes/ReviewRoutes'); 
+const bookingRoutes = require('./Routes/BookingRoutes');
+const analyticsRoutes = require('./Routes/analytics'); 
 const authRoutes = require('./Routes/authRoutes');
 const adminRoutes = require('./Routes/adminRoutes');
 const adminServiceRoutes = require('./Routes/adminServiceRoutes')
@@ -39,23 +35,21 @@ console.log('authRoutes:', authRoutes);
 
 
 app.use('/api/services', serviceRoutes);
-app.use('/api/reviews', reviewRoutes);         // ✅ Consistent prefix
+app.use('/api/reviews', reviewRoutes);         
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/admin/services', adminServiceRoutes);
 
-// Serve static files - should come after API routes
 app.use(express.static(path.join(process.cwd(), 'FRONTEND/dist')));
 
 
-// Sample root route
 app.get('/', (req, res) => {
   res.send('✅ ServEase API is running...');
 });
 
-// Start server
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
